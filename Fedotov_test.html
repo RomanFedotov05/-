@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ЄВІ Тест: Computer Hardware</title>
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { 
+            margin: 0; 
+            padding: 10px; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #f0f2f5; 
+            color: #1c1e21; 
+        }
+        .header { 
+            background: linear-gradient(135deg, #3f51b5, #283593); 
+            color: white; 
+            padding: 20px 15px; 
+            border-radius: 12px; 
+            text-align: center; 
+            margin-bottom: 15px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+        }
+        h1 { margin: 0; font-size: 22px; }
+        .header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
+        
+        .card { 
+            background: #fff; 
+            border-radius: 12px; 
+            padding: 16px; 
+            margin-bottom: 12px; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+        }
+        .context { 
+            border-left: 4px solid #ff4081; 
+            font-size: 15px; 
+            line-height: 1.5; 
+            white-space: pre-wrap; 
+            color: #333;
+        }
+        .q-title { 
+            font-weight: 600; 
+            font-size: 16px; 
+            margin: 0 0 15px 0; 
+            color: #1a237e; 
+        }
+        
+        .option { 
+            display: flex; 
+            align-items: center; 
+            padding: 14px; 
+            margin-bottom: 8px; 
+            background: #fafafa; 
+            border: 1px solid #e0e0e0; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 15px; 
+        }
+        .option input { 
+            width: 22px; 
+            height: 22px; 
+            margin: 0 12px 0 0; 
+            flex-shrink: 0; 
+            accent-color: #ff4081; 
+        }
+        .option span { flex-grow: 1; }
+        
+        .btn { 
+            display: block; 
+            width: 100%; 
+            padding: 18px; 
+            background: #ff4081; 
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            margin: 20px 0 40px 0; 
+            box-shadow: 0 4px 6px rgba(255,64,129,0.3);
+        }
+        .btn:active { background: #e91e63; transform: scale(0.98); }
+        
+        #results { 
+            display: none; 
+            text-align: center; 
+            padding: 20px; 
+            font-size: 18px; 
+            margin-bottom: 40px; 
+        }
+        .score { font-size: 32px; font-weight: bold; color: #3f51b5; display: block; margin: 10px 0; }
+        
+        .correct-ans { background: #e8f5e9 !important; border-color: #4caf50 !important; color: #1b5e20; }
+        .incorrect-ans { background: #ffebee !important; border-color: #f44336 !important; color: #b71c1c; text-decoration: line-through; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>ЄВІ Тест</h1>
+        <p>Computer Hardware</p>
+    </div>
+
+    <div id="test-container"></div>
+    <button class="btn" onclick="checkTest()">Завершити тестування</button>
+    <div id="results" class="card"></div>
+
+    <script>
+        var questions = [
+            { t: "Task 1. Reading (Text 1)\nMark decided it was time to build a custom gaming PC. He started by carefully choosing the Central Processing Unit (CPU), which acts as the 'brain' of the computer, executing instructions and managing tasks. Next, he selected a compatible motherboard to connect all the components. Knowing modern games require a lot of fast, temporary memory, he installed 32 gigabytes of RAM. For permanent storage, he opted for a fast NVMe SSD instead of a traditional HDD, ensuring his operating system and games would load in seconds. Finally, he added a powerful graphics processing unit (GPU) to render high-resolution 3D environments smoothly.", q: "1. What is the main function of the CPU according to the text?", o: ["To store files permanently.", "To execute instructions and manage tasks.", "To render high-resolution 3D graphics.", "To cool down the system."], a: 1 },
+            { q: "2. What is the purpose of the motherboard?", o: ["To connect all the components together.", "To provide power from the wall outlet.", "To display images on the screen.", "To protect the computer from viruses."], a: 0 },
+            { q: "3. Why did Mark install 32 gigabytes of RAM?", o: ["To store his family photos.", "Because modern games require fast, temporary memory.", "To make the computer lighter.", "Because it was the cheapest option."], a: 1 },
+            { q: "4. Why did he choose an NVMe SSD over a traditional HDD?", o: ["It has more moving parts.", "It is much slower but cheaper.", "It ensures the system and games load very quickly.", "It requires less power to run."], a: 2 },
+            { q: "5. Which component is responsible for rendering 3D environments?", o: ["The CPU.", "The RAM.", "The SSD.", "The GPU."], a: 3 },
+            { t: "Task 2. Reading (Text 2)\nSarah noticed her desktop computer was unexpectedly shutting down whenever she tried to export high-definition video files. The cooling fans were spinning incredibly loud. Using a diagnostic software, she discovered her CPU temperature was hitting 95°C, triggering an automatic thermal shutdown to prevent hardware damage. Upon opening the case, she realized the thermal paste between the processor and the heatsink had dried out, and the fans were clogged with dust. After carefully cleaning the components with compressed air and applying a fresh drop of thermal paste, the temperatures dropped by 20 degrees under load, and the system completely stabilized.", q: "6. When did Sarah's computer typically shut down?", o: ["When she turned it on.", "During high-definition video exporting.", "When she browsed the internet.", "While she was typing a document."], a: 1 },
+            { q: "7. Why was the computer shutting down automatically?", o: ["To save electricity.", "Because of a software virus.", "To prevent hardware damage from overheating.", "Because the hard drive was full."], a: 2 },
+            { q: "8. What were the two main causes of the overheating issue?", o: ["A broken fan and a bad power supply.", "Dried thermal paste and dust-clogged fans.", "A cracked motherboard and old RAM.", "Too many programs running in the background."], a: 1 },
+            { q: "9. How did Sarah clean the computer components?", o: ["With a wet towel.", "With a vacuum cleaner.", "With compressed air.", "With a soft brush."], a: 2 },
+            { q: "10. What was the result of her maintenance work?", o: ["The temperature dropped and the system stabilized.", "The computer became completely silent.", "She had to buy a new processor.", "The diagnostic software crashed."], a: 0 },
+            { t: "Task 3. Use of English: Vocabulary", q: "11. A keyboard and a mouse are examples of input ____.", o: ["appliances", "peripherals", "accessories", "gadgets"], a: 1 },
+            { q: "12. The Power Supply Unit (PSU) converts electricity and provides ____ to the components.", o: ["power", "force", "strength", "energy"], a: 0 },
+            { q: "13. RAM is considered ____ memory because it loses all its data when the power is turned off.", o: ["permanent", "stable", "volatile", "constant"], a: 2 },
+            { q: "14. You should regularly ____ your important files to an external hard drive.", o: ["backup", "hide", "return", "undo"], a: 0 },
+            { q: "15. A liquid cooling system is much quieter than standard air cooling ____.", o: ["blowers", "propellers", "fans", "turbines"], a: 2 },
+            { q: "16. The computer ____ houses the motherboard, power supply, and drives.", o: ["box", "case", "cabinet", "shell"], a: 1 },
+            { q: "17. A 4K monitor has a much higher ____ than a standard 1080p display.", o: ["solution", "definition", "resolution", "clarity"], a: 2 },
+            { q: "18. If your system is slow, you might need to ____ the RAM to a higher capacity.", o: ["upgrade", "uplift", "upload", "update"], a: 0 },
+            { q: "19. The motherboard provides a series of ____ where you can plug in expansion cards.", o: ["holes", "slots", "gaps", "spaces"], a: 1 },
+            { q: "20. Fiber optic cables offer much greater ____ for data transmission than copper wires.", o: ["bandwidth", "frequency", "signal", "channel"], a: 0 },
+            { t: "Task 4. Use of English: Grammar", q: "21. If he ____ a better graphics card, he could play the game on 'Ultra' settings.", o: ["has bought", "had bought", "buys", "bought"], a: 1 },
+            { q: "22. The new generation of processors ____ released by the manufacturer next month.", o: ["will be", "are", "have been", "will"], a: 0 },
+            { q: "23. By the time the warranty expires, this hard drive ____ continuously for three years.", o: ["will run", "has been running", "will have been running", "ran"], a: 2 },
+            { q: "24. The technician asked me what exactly ____ the blue screen of death.", o: ["causes", "has caused", "had caused", "will cause"], a: 2 },
+            { q: "25. The new RAM modules, ____ I ordered online yesterday, arrived broken.", o: ["that", "which", "what", "where"], a: 1 },
+            { q: "26. Despite ____ an older processor, the laptop still runs very smoothly.", o: ["having", "it has", "have", "had"], a: 0 },
+            { q: "27. I wish I ____ more storage space when I originally bought this PC.", o: ["chose", "had chosen", "have chosen", "choose"], a: 1 },
+            { q: "28. Not only ____ incredibly fast, but the new SSD is also very energy-efficient.", o: ["the drive is", "is the drive", "does the drive", "the drive has"], a: 1 },
+            { q: "29. It is essential that the CPU cooler ____ attached securely before turning on the power.", o: ["is", "was", "will be", "be"], a: 3 },
+            { q: "30. As a programmer, he is used to ____ on a mechanical keyboard.", o: ["type", "typing", "typed", "have typed"], a: 1 }
+        ];
+
+        var container = document.getElementById("test-container");
+        var html = "";
+
+        for (var i = 0; i < questions.length; i++) {
+            if (questions[i].t) {
+                html += '<div class="card context">' + questions[i].t + '</div>';
+            }
+            html += '<div class="card"><p class="q-title">' + questions[i].q + '</p>';
+            
+            for (var j = 0; j < questions[i].o.length; j++) {
+                html += '<label class="option" id="lbl_' + i + '_' + j + '">';
+                html += '<input type="radio" name="q' + i + '" value="' + j + '">';
+                html += '<span>' + questions[i].o[j] + '</span></label>';
+            }
+            html += '</div>';
+        }
+        
+        container.innerHTML = html;
+
+        function checkTest() {
+            var score = 0;
+            
+            for (var i = 0; i < questions.length; i++) {
+                var radios = document.getElementsByName("q" + i);
+                var userAns = -1;
+                var correctAns = questions[i].a;
+                
+                for (var r = 0; r < radios.length; r++) {
+                    if (radios[r].checked) userAns = parseInt(radios[r].value);
+                    document.getElementById("lbl_" + i + "_" + r).className = "option";
+                }
+
+                if (userAns !== -1) {
+                    if (userAns === correctAns) {
+                        score++;
+                        document.getElementById("lbl_" + i + "_" + userAns).className = "option correct-ans";
+                    } else {
+                        document.getElementById("lbl_" + i + "_" + userAns).className = "option incorrect-ans";
+                        document.getElementById("lbl_" + i + "_" + correctAns).className = "option correct-ans";
+                    }
+                } else {
+                    document.getElementById("lbl_" + i + "_" + correctAns).className = "option correct-ans";
+                }
+            }
+
+            var res = document.getElementById("results");
+            res.style.display = "block";
+            res.innerHTML = "Ваш результат:<span class='score'>" + score + " / 30</span>";
+            res.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
